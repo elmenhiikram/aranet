@@ -6,15 +6,7 @@ The team will implement a noise-conditioned ARANet denoiser, evaluate Gaussian a
 
 ## Repository status
 
-The repository currently contains the project plan and task specifications. Model code, training code, tests, datasets and checkpoints are planned deliverables.
-
-| Path | Purpose |
-| --- | --- |
-| `README.md` | Project overview and team workflow |
-| `issues.json` | Detailed planning catalog with subtask IDs and dependencies |
-| `issues/` | Markdown specifications for the planning subtasks |
-
-The four [GitHub issues](https://github.com/elmenhiikram/aranet/issues) are the active work packages. The 30 planning entries are subtask specifications within those four issues.
+The repository starts with this project overview. The four work packages are tracked in [GitHub Issues](https://github.com/elmenhiikram/aranet/issues). Model code, training code, tests, datasets and checkpoints are planned deliverables.
 
 ## Team responsibilities
 
