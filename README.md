@@ -1,42 +1,57 @@
-# ARANet reproduction planning
+# ARANet
 
-This is a local planning package. No GitHub resources have been created. The workspace contained only `paper_INS_P.pdf`, with no Git metadata, Python project, or GitHub configuration. Existing issues, permissions, labels, milestones and usernames could not be checked.
+Scientific reproduction of **Hybrid channel-frequency attention and grouped residual learning for efficient image restoration** using Python and PyTorch.
 
-## Contents
+The team will implement a noise-conditioned ARANet denoiser, evaluate Gaussian and real-world denoising, and reuse the trained model as a prior for non-blind deblurring and single-image super-resolution.
 
-- `issues.json` contains 30 proposed issues, five milestones, labels, priorities, owners and dependency IDs.
-- `issues/` contains one English Markdown issue per ID.
-- Owners are role names. No GitHub usernames have been assumed.
+## Repository status
 
-## Milestones
+The repository currently contains the project plan and task specifications. Model code, training code, tests, datasets and checkpoints are planned deliverables.
 
-| Milestone | Issue IDs |
+| Path | Purpose |
 | --- | --- |
-| Project Setup and Architecture | A01–A08, B01 |
-| Training Pipeline | B02–B06, C01 |
-| Gaussian Denoising Reproduction | B07, C02–C05 |
-| HQS and Advanced Restoration | D01–D07 |
-| Final Evaluation and Documentation | C06–C07, D08 |
+| `README.md` | Project overview and team workflow |
+| `issues.json` | Detailed planning catalog with subtask IDs and dependencies |
+| `issues/` | Markdown specifications for the planning subtasks |
 
-Member 1 owns A01–A08. Member 2 owns B01–B07. Member 3 owns C01–C07. Member 4 owns D01–D08. Suggested file paths are proposals and must be reconciled with the actual repository before import.
+The four [GitHub issues](https://github.com/elmenhiikram/aranet/issues) are the active work packages. The 30 planning entries are subtask specifications within those four issues.
 
-## Scientific basis
+## Team responsibilities
 
-Source is the supplied article by Hafsi, Ignammas and Ghazdali, *Hybrid channel-frequency attention and grouped residual learning for efficient image restoration*, Information Sciences 754, 123741, DOI 10.1016/j.ins.2026.123741. Sections 4 and 5 describe the architecture and experiments.
+| Member | Work package | Branch | Reviewer |
+| --- | --- | --- | --- |
+| 1 | [#1 Architecture](https://github.com/elmenhiikram/aranet/issues/1) — encoder, decoder, grouped residual blocks, CSA and FSA | `feature/aranet-architecture` | Member 2 |
+| 2 | [#2 Dataset and training](https://github.com/elmenhiikram/aranet/issues/2) — data preparation, AWGN, training and checkpoints | `feature/training-pipeline` | Member 3 |
+| 3 | [#3 Evaluation](https://github.com/elmenhiikram/aranet/issues/3) — PSNR, SSIM, benchmarks and reports | `feature/denoising-evaluation` | Member 4 |
+| 4 | [#4 HQS and restoration](https://github.com/elmenhiikram/aranet/issues/4) — degradation operators, deblurring and super-resolution | `feature/hqs-restoration` | Member 1 |
 
-Section 5.1 specifies 400 BSD, 4744 Waterloo, 900 DIV2K and 2750 Flickr2K images, non-overlapping 480×480 tiles, random 30×30 patches, horizontal and vertical flips and 90° rotations. Training uses only zero-mean iid AWGN with sigma uniform in [0,75], a concatenated noise map, L1, Adam, initial learning rate 1e-4 and batch size 64. A single checkpoint is reused for real denoising, deblurring and SISR without task-specific fine-tuning.
+## Branch and pull request workflow
 
-Section 4 places CSA and FSA at the bottleneck, uses a 7×7 spatial gate in CSA, Fourier magnitude processing in FSA, grouped residual blocks and depthwise separable convolutions. Section 3 gives the HQS updates. Widths, group counts, exact attention operations, noise normalization and clipping, optimizer defaults beyond those stated, training duration, schedules, padding and HQS schedules require team decisions. Record these as implementation choices. The article describes SISR using both classical degradation and an IBP expression in section 5.4. Record the chosen consistent solver and any deviations.
+1. Each member creates their branch from the latest `main` and works on their assigned issue.
+2. Commit changes to the branch and add tests for the implemented modules.
+3. Open a pull request targeting `main` and include `Closes #N` with the issue number.
+4. The next member in the table reviews the diff, checks tests and requests fixes when needed.
+5. After approval and passing checks, the reviewer merges the pull request. Authors do not merge their own PRs.
+6. Update local `main` after each merge. Coordinate shared interfaces before integrating dependent work.
 
-Table 1 reports denoising results at sigma 25 and 50. Section 5.2 also mentions 15 and 30 for grayscale. Table 2 covers OPPO_R11 and SIDD, Table 3 known-kernel deblurring, Table 4 SISR examples, Table 5 ablations and Table 6 efficiency. Published values are reference targets, not measured results. Access to paired datasets, exact test images, kernels, hardware and an original checkpoint may limit exact reproduction. Section 5.1 does not provide an original checkpoint.
+The review cycle is 1 → 2 → 3 → 4 → 1. Evaluation metric tests can start early. Training requires the model and data pipeline, while benchmark runs and HQS integration require a usable checkpoint.
 
-## GitHub import procedure
+## Scientific protocol
 
-1. Work in the actual cloned repository. Inspect `git status --short --branch`, `git remote -v`, `gh auth status` and `gh repo view --json nameWithOwner,defaultBranchRef,viewerPermission`. Confirm the intended repository and branch. Check write permissions for issues and milestones.
-2. Inspect `gh label list --limit 200`, `gh api --paginate 'repos/{owner}/{repo}/milestones?state=all&per_page=100'` and `gh issue list --state all --limit 1000`. For large repositories paginate the REST API as well. Reconcile matching open and closed issues by scope, not only title. Reuse existing items where appropriate.
-3. Create only missing labels from the manifest and missing milestones using `gh api` on `repos/{owner}/{repo}/milestones`. Verify names before creating. The requested `bug` and `enhancement` labels are not applied without a corresponding issue.
-4. Create each missing issue with `gh issue create --title <title> --body-file <file> --label <label> --milestone <name>`. Supply an assignee only after verifying the member's GitHub username and eligibility. Record the returned issue number and URL against the planning ID. Store priority in the body as supplied, or map it to an existing project priority field.
-5. Once all numbers are known, replace planning IDs in dependency sections with `#<number>` using `gh issue edit`. Where supported, add native dependencies using the GitHub issue dependencies API and the blocking issue's database ID. Keep textual references as a fallback. Check existing relationships first.
-6. If a GitHub Project is available, add the issues to the intended project and set its existing status and priority fields. A repository milestone alone does not create a Project board. Verify issue counts, links and ownership after import.
+The article specifies PyTorch, L1 loss, Adam, initial learning rate `1e-4`, batch size 64 and random 30×30 patches from 480×480 tiles. Training uses BSD, Waterloo, DIV2K and Flickr2K with horizontal and vertical flips, 90° rotations and iid Gaussian noise with sigma sampled uniformly from 0 to 75. A noise-level map conditions the network.
 
-The dependency graph was checked locally for unknown IDs and cycles. No source code was changed.
+Evaluate with PSNR and SSIM on Set12, BSD68, Kodak24, CBSD68 and Urban100. Real-noise evaluation targets SIDD and OPPO_R11 when paired data are available. Deblurring and super-resolution reuse the trained denoiser without task-specific fine-tuning.
+
+Record architectural widths, group counts, attention details, padding, noise scaling, training duration and HQS schedules as implementation choices wherever the article leaves them unspecified. Record dataset access, seeds, hardware and deviations alongside results.
+
+## Project milestones
+
+1. Project Setup and Architecture
+2. Training Pipeline
+3. Gaussian Denoising Reproduction
+4. HQS and Advanced Restoration
+5. Final Evaluation and Documentation
+
+## Reference
+
+H. Hafsi, W. Ignammas and A. Ghazdali, *Hybrid channel-frequency attention and grouped residual learning for efficient image restoration*, Information Sciences 754, 123741. [DOI](https://doi.org/10.1016/j.ins.2026.123741)
