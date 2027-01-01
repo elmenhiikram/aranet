@@ -48,6 +48,20 @@ class DataTests(unittest.TestCase):
         self.assertEqual(data["tiles"][0]["pad_bottom"], 159)
         self.assertIn("duplicate of eval", [e["reason"] for e in data["excluded"]])
 
+    def test_benchmark_images_cannot_select_checkpoints(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            corpus(root)
+            inputs = root / "inputs"
+            original = inputs / "eval/example.png"
+            (inputs / "bsd/val/renamed.png").write_bytes(original.read_bytes())
+            data = prepare(inputs, root / "audited")
+            self.assertEqual(data["counts"]["bsd"]["val"], 1)
+            self.assertIn(
+                {"path": "bsd/val/renamed.png", "reason": "duplicate of eval"},
+                data["excluded"],
+            )
+
     def test_tiles_crop_remainder_and_reflect(self):
         coords = [(x, y) for x, y, _ in tiles(np.ones((970, 961, 3)))]
         self.assertEqual(coords, [(0, 0), (480, 0), (0, 480), (480, 480)])

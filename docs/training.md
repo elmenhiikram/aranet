@@ -39,15 +39,19 @@ Use a non-overlapping 480 × 480 grid from the upper left. Discard incomplete ri
 
 ## CPU pilot
 
-Use an empty destination. The official archive SHA-256 for the pilot is `97e49d31764f3912f0c4122707d53062ac9e783ba0f095e447a4d53c1a41af8e`.
+Use an empty destination. Before preparation, stage all 272 benchmark images under `$work/benchmarks`. Use Set12, BSD68, Kodak24 and CBSD68 from [FFDNet](https://github.com/cszn/FFDNet/tree/e787f46df2f374ff3591186706229cb9a0591fea/testsets) and CUrban100 from [denoising_datasets](https://github.com/majedelhelou/denoising_datasets/tree/58234876fef6f1b56306705c78dfd40cdb837b86/CUrban100). These files act as exclusions. The expected pilot split is 200 train and 32 validation. Verify 68 duplicate exclusions from the original validation split. The official archive SHA-256 for the pilot is `97e49d31764f3912f0c4122707d53062ac9e783ba0f095e447a4d53c1a41af8e`.
 
 ```powershell
 curl.exe -fL https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/BSR/BSR_bsds500.tgz -o "$work/BSR_bsds500.tgz"
-& $py -m aranet.data.bsds "$work/BSR_bsds500.tgz" "$work/bsds"
-& $py -m aranet.data.prepare "$work/bsds" "$work/tiles" --pilot
-& $py -m aranet.train --config configs/bsds_cpu.json --manifest "$work/tiles/manifest.json" --output "$work/pilot" --until 1
-& $py -m aranet.train --config configs/bsds_cpu.json --manifest "$work/tiles/manifest.json" --output "$work/pilot" --resume
-& $py -m tensorboard.main --logdir "$work/pilot/events"
+& $py -m aranet.data.bsds "$work/BSR_bsds500.tgz" "$work/clean_bsds"
+if ((Get-ChildItem "$work/benchmarks" -Recurse -File).Count -ne 272) { throw "Missing benchmark images" }
+Copy-Item -LiteralPath "$work/benchmarks" -Destination "$work/clean_bsds/eval/benchmarks" -Recurse
+& $py -m aranet.data.prepare "$work/clean_bsds" "$work/clean_tiles" --pilot
+$split = (Get-Content "$work/clean_tiles/manifest.json" -Raw | ConvertFrom-Json).counts.bsd
+if ($split.train -ne 200 -or $split.val -ne 32 -or $split.excluded -ne 68) { throw "Unexpected split" }
+& $py -m aranet.train --config configs/bsds_cpu.json --manifest "$work/clean_tiles/manifest.json" --output "$work/clean_pilot" --until 1
+& $py -m aranet.train --config configs/bsds_cpu.json --manifest "$work/clean_tiles/manifest.json" --output "$work/clean_pilot" --resume
+& $py -m tensorboard.main --logdir "$work/clean_pilot/events"
 ```
 
 ## Full training and review
