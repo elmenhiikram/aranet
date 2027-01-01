@@ -44,6 +44,10 @@ Record architectural widths, group counts, attention details, padding, noise sca
 4. HQS and Advanced Restoration
 5. Final Evaluation and Documentation
 
+## Restoration
+
+The [restoration guide](docs/reproduction.md) describes the half-quadratic splitting solver, known-kernel deblurring, super-resolution and the checkpoint handoff. The [CPU pilot report](docs/restoration-results.md) separates observations from published results.
+
 ## Reference
 
 H. Hafsi, W. Ignammas and A. Ghazdali, *Hybrid channel-frequency attention and grouped residual learning for efficient image restoration*, Information Sciences 754, 123741. [DOI](https://doi.org/10.1016/j.ins.2026.123741)
