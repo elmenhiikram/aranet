@@ -6,7 +6,14 @@ The team will implement a noise-conditioned ARANet denoiser, evaluate Gaussian a
 
 ## Repository status
 
-The repository starts with this project overview. The four work packages are tracked in [GitHub Issues](https://github.com/elmenhiikram/aranet/issues). Model code, training code, tests, datasets and checkpoints are planned deliverables.
+The PyTorch model and architecture tests are available. See the [model contract and reproduction decisions](docs/design.md) for tensor shapes, noise scaling, attention variants and a runnable example. The four work packages are tracked in [GitHub Issues](https://github.com/elmenhiikram/aranet/issues).
+
+Run from the repository root with Python 3.10 or later.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
 
 ## Team responsibilities
 
