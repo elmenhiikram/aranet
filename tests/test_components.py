@@ -90,3 +90,11 @@ class ComponentTests(unittest.TestCase):
             nn.init.zeros_(p)
         x = torch.randn(2, 4, 5, 8)
         torch.testing.assert_close(fsa(x), x + 0.25 * x)
+
+    def test_fsa_preserves_frequency_resolution(self):
+        fsa = FSA(4)
+        shapes = []
+        hook = fsa.frequency.register_forward_pre_hook(lambda module, args: shapes.append(args[0].shape))
+        fsa(torch.randn(2, 4, 5, 8))
+        hook.remove()
+        self.assertEqual(shapes, [torch.Size((2, 4, 5, 8))])

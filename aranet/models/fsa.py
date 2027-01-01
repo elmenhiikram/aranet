@@ -20,11 +20,11 @@ class FSA(nn.Module):
         self.spatial = gate(1, 1)
 
     def forward(self, x: Tensor) -> Tensor:
-        dims = (-2, -1)
         signal = x.float() if x.dtype in (torch.float16, torch.bfloat16) else x
         spectrum = torch.fft.fft2(signal, norm="ortho")
-        magnitude = torch.fft.fftshift(spectrum.abs(), dim=dims)
-        weights = self.frequency(magnitude.mean(dims, keepdim=True).to(x.dtype))
+        # Keep the frequency axes so the gain can vary across Fourier bins.
+        # Real gains from magnitude preserve conjugate symmetry and phase.
+        weights = self.frequency(spectrum.abs().to(x.dtype))
         filtered = torch.fft.ifft2(spectrum * weights.to(signal.dtype), norm="ortho").real
         mask = self.spatial(x.mean(dim=1, keepdim=True))
         return x + filtered.to(x.dtype) * mask

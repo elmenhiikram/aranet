@@ -50,10 +50,10 @@ The bottleneck runs once. Decoder blocks mirror the other scales with independen
 | CSA then FSA, independently switchable | The paper locates both at the bottleneck. Serial order lets the spectral branch see recalibrated channels. Disabling a gate replaces it with an identity. | M1 |
 | CSA kernel length 5 | Figure 2 uses global spatial averaging followed by ECA. A short 1D convolution mixes neighboring channels. The sigmoid-weighted features supply channel max and mean maps to a single 7 × 7 spatial sigmoid gate. | M1 |
 | FSA reduction 16, spatial hidden width 1 | Two 1 × 1 projections with GELU and sigmoid form each gate. A channel bottleneck limits cost. The spatial gate sees the channel mean, as in figure 2. | M1 |
-| Orthonormal FFT, real positive gains, explicit inverse | Matching transform scales allow a phase-preserving round trip. Figure 2 shows a direct product. Issue #1 requests an inverse FFT, so the frequency gate is applied in the spectrum before spatial refinement. | M1 |
+| Orthonormal FFT, frequency-dependent real positive gains, explicit inverse | Matching transform scales allow a phase-preserving round trip. Figure 2 shows a direct product. Issue #1 requests an inverse FFT, so the frequency gate is applied in the spectrum before spatial refinement. | M1 |
 | Normalized noise, unclipped model output | Keeps the noise scale consistent across training and restoration and leaves clipping to the evaluation protocol. | M1 proposes, M2–M4 verify at integration |
 
-FSA pools the shifted 2D magnitude over spatial frequencies to obtain one gain per channel. A spatially constant gain commutes with the inverse FFT. Multiplying the original complex coefficients by this gain preserves phase and conjugate symmetry. The real inverse is multiplied by the spatial gate and added to the input. The shift affects the descriptor only. Half-precision FFT inputs are promoted to float32 to support odd sizes.
+FSA applies a shared 1x1 channel gate to the magnitude at each Fourier bin. Real gains multiply the original complex coefficients, preserving phase and conjugate symmetry. The real inverse is multiplied by the spatial gate and added to the input. Half-precision FFT inputs are promoted to float32 to support odd sizes.
 
 ## Integration and verification
 
