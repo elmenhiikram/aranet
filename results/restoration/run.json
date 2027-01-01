@@ -1,0 +1,83 @@
+{
+  "config": {
+    "seed": 42,
+    "hqs": {
+      "iterations": 2,
+      "mu_start": 0.04,
+      "mu_end": 0.64,
+      "regularization": 0.0016
+    },
+    "ibp": {
+      "steps": 4,
+      "step_size": 1.0,
+      "tolerance": 1e-06
+    },
+    "scales": [
+      2,
+      3
+    ],
+    "blur_sigmas": [
+      2.0,
+      3.0,
+      7.65
+    ],
+    "noise_variances": [
+      0.01,
+      0.05
+    ],
+    "table4_variance": 0.01
+  },
+  "checkpoints": {
+    "1": {
+      "sha256": "553b1722058c4c03488a85b63512c8b252c4caede9c7ee1e6d8e9bcf899583f5",
+      "model": {
+        "image_channels": 1,
+        "widths": [
+          8,
+          16,
+          32,
+          64
+        ],
+        "depths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "groups": 2
+      },
+      "epoch": 3,
+      "training_manifest": "11cd18abb088b1e9b989bb67ae009f5f22940e3e4ae1e4b2e444c99bb58103c3"
+    },
+    "3": {
+      "sha256": "7db8a4ecda44f62a29a713b0bce9585a63a219545a26690d4b5b9292bebb0fc5",
+      "model": {
+        "image_channels": 3,
+        "widths": [
+          8,
+          16,
+          32,
+          64
+        ],
+        "depths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "groups": 2
+      },
+      "epoch": 3,
+      "training_manifest": "11cd18abb088b1e9b989bb67ae009f5f22940e3e4ae1e4b2e444c99bb58103c3"
+    }
+  },
+  "device": "cpu",
+  "limit": null,
+  "torch": "2.15.0+cpu",
+  "python": "3.13.17",
+  "threads": 2,
+  "kernels": {
+    "kernels_12.mat": "20a43a8b8b1a7922dcfe0e106e40f8d68be3fabd4e647c063e6f005937a4d8a9",
+    "Levin09.mat": "377ce2fa5c95784cf454eb1c6e286038dc2ace76fb94a15ba6383a8f7b48aa1d"
+  }
+}

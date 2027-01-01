@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "hqs": {"iterations": 2, "mu_start": 0.04, "mu_end": 0.64, "regularization": 0.0016},
+  "ibp": {"steps": 4, "step_size": 1.0, "tolerance": 1e-6},
+  "scales": [2, 3],
+  "blur_sigmas": [2.0, 3.0, 7.65],
+  "noise_variances": [0.01, 0.05],
+  "table4_variance": 0.01
+}
