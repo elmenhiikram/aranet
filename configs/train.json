@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "workers": 0,
+  "epochs": 100,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "lr_decay": 1.0,
+  "repeats": 1,
+  "image_channels": 3,
+  "widths": [128, 256, 512, 1024],
+  "depths": [2, 2, 2, 8],
+  "groups": 2
+}
